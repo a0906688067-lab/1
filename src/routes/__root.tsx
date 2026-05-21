@@ -8,9 +8,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">找不到頁面</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          您要找的頁面不存在或已被移動。
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">您要找的頁面不存在或已被移動。</p>
         <div className="mt-6">
           <Link
             to="/"
@@ -29,8 +27,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "餐飲排班系統" },
-      { name: "description", content: "簡單好用的單店餐飲排班管理工具" },
+      { title: "鞋盒庫存位置" },
+      { name: "description", content: "手機優先的鞋盒庫存位置管理工具" },
     ],
     links: [
       {

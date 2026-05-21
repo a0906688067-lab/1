@@ -9,18 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as EmployeeRouteImport } from './routes/employee'
-import { Route as BossRouteImport } from './routes/boss'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as AddRouteImport } from './routes/add'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EditIdRouteImport } from './routes/edit.$id'
 
-const EmployeeRoute = EmployeeRouteImport.update({
-  id: '/employee',
-  path: '/employee',
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BossRoute = BossRouteImport.update({
-  id: '/boss',
-  path: '/boss',
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AddRoute = AddRouteImport.update({
+  id: '/add',
+  path: '/add',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -28,51 +35,71 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EditIdRoute = EditIdRouteImport.update({
+  id: '/edit/$id',
+  path: '/edit/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/boss': typeof BossRoute
-  '/employee': typeof EmployeeRoute
+  '/add': typeof AddRoute
+  '/map': typeof MapRoute
+  '/search': typeof SearchRoute
+  '/edit/$id': typeof EditIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/boss': typeof BossRoute
-  '/employee': typeof EmployeeRoute
+  '/add': typeof AddRoute
+  '/map': typeof MapRoute
+  '/search': typeof SearchRoute
+  '/edit/$id': typeof EditIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/boss': typeof BossRoute
-  '/employee': typeof EmployeeRoute
+  '/add': typeof AddRoute
+  '/map': typeof MapRoute
+  '/search': typeof SearchRoute
+  '/edit/$id': typeof EditIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/boss' | '/employee'
+  fullPaths: '/' | '/add' | '/map' | '/search' | '/edit/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/boss' | '/employee'
-  id: '__root__' | '/' | '/boss' | '/employee'
+  to: '/' | '/add' | '/map' | '/search' | '/edit/$id'
+  id: '__root__' | '/' | '/add' | '/map' | '/search' | '/edit/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BossRoute: typeof BossRoute
-  EmployeeRoute: typeof EmployeeRoute
+  AddRoute: typeof AddRoute
+  MapRoute: typeof MapRoute
+  SearchRoute: typeof SearchRoute
+  EditIdRoute: typeof EditIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/employee': {
-      id: '/employee'
-      path: '/employee'
-      fullPath: '/employee'
-      preLoaderRoute: typeof EmployeeRouteImport
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/boss': {
-      id: '/boss'
-      path: '/boss'
-      fullPath: '/boss'
-      preLoaderRoute: typeof BossRouteImport
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/add': {
+      id: '/add'
+      path: '/add'
+      fullPath: '/add'
+      preLoaderRoute: typeof AddRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -82,13 +109,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/edit/$id': {
+      id: '/edit/$id'
+      path: '/edit/$id'
+      fullPath: '/edit/$id'
+      preLoaderRoute: typeof EditIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BossRoute: BossRoute,
-  EmployeeRoute: EmployeeRoute,
+  AddRoute: AddRoute,
+  MapRoute: MapRoute,
+  SearchRoute: SearchRoute,
+  EditIdRoute: EditIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
